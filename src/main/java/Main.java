@@ -2,7 +2,7 @@ import java.util.concurrent.ExecutionException;
 
 public class Main {
     public static void main(String[] args) throws InterruptedException, ExecutionException {
-        ProblemSolving.invokeProblems();
+        StackProblems.invokeProblems();
 //        System.out.println("\n=== Data Structures ===");
 //        DataStructures.invokeDS();
 

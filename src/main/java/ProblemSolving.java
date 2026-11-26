@@ -19,7 +19,83 @@ public class ProblemSolving {
         // spiralOrderExample();
         // countFrequenciesExample();
         // firstUniqueIndexExample();
-        twoSumExample();
+        // twoSumExample();
+        // isToeplitzMatrixExample();
+        searchSortedMatrixExample();
+    }
+
+    public static void searchSortedMatrixExample() {
+        int[][] matrix = {
+                {1, 4, 7, 11},
+                {2, 5, 8, 12},
+                {3, 6, 9, 16}
+        };
+        int target = 8;
+        System.out.println("Target found: " + searchSortedMatrix(matrix, target));
+        // Expected output: Target found: true
+    }
+
+    /**
+     * Problem 21: Return true if target occurs in a sorted matrix.
+     * Every row is sorted left to right, and every column is sorted top to bottom
+     * in non-decreasing order. Duplicate values are allowed.
+     * Rows may overlap in value range: the matrix is not necessarily sorted
+     * if flattened into a single array.
+     * Aim for O(rows + columns) time and O(1) extra space using loops.
+     * Do not modify the input or use streams or collections.
+     * Assume matrix and its rows are non-null and all rows have equal length.
+     * The matrix may be rectangular. No rows or no columns means return false.
+     * Examples:
+     * [[1, 4, 7], [2, 5, 8]], target 5 -> true
+     * [[1, 4, 7], [2, 5, 8]], target 6 -> false
+     * [], target 5 -> false
+     */
+    public static boolean searchSortedMatrix(int[][] matrix, int target) {
+       int size = matrix.length;
+
+       for(int i=0; i<size;i++){
+           for(int j=0; j<matrix[i].length;j++){
+               if(matrix[i][j] == target) return true;
+           }
+       }
+
+       return false;
+    }
+
+    public static void isToeplitzMatrixExample() {
+        int[][] matrix = {
+                {1, 2, 3, 4},
+                {5, 1, 2, 3},
+                {9, 5, 1, 2}
+        };
+        System.out.println("Is Toeplitz matrix: " + isToeplitzMatrix(matrix));
+        // Expected output: Is Toeplitz matrix: true
+        // Each top-left to bottom-right diagonal contains equal values.
+    }
+
+    /**
+     * Problem 20: Return true if every top-left to bottom-right diagonal
+     * contains equal values (a Toeplitz matrix).
+     * Check all such diagonals, not just the main diagonal.
+     * Different diagonals may contain different values.
+     * The number of rows and columns may differ; all rows have equal length.
+     * Assume matrix and its rows are non-null.
+     * Empty, zero-column, single-row, and single-column matrices return true.
+     * Use loops, O(rows * columns) time, and O(1) extra space.
+     * Do not modify the matrix or use streams.
+     * Examples:
+     * [[1, 2, 3], [4, 1, 2]] -> true
+     * [[1, 2, 3], [4, 1, 9]] -> false (2 and 9 share a diagonal)
+     */
+    public static boolean isToeplitzMatrix(int[][] matrix) {
+        int size = matrix.length;
+        for(int i = 0; i<size-1;i++){
+            int rowLen = matrix[i].length;
+            for(int j=0; j<rowLen-1;j++){
+                if(matrix[i][j] != matrix[i+1][j+1]) return false;
+            }
+        }
+        return true;
     }
 
     public static void twoSumExample() {
