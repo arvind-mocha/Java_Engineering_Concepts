@@ -1,11 +1,46 @@
 import java.util.ArrayDeque;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Stack;
 
 public class StackProblems {
     public static void invokeProblems() {
         // balancedBracketsExample();
-        removeAdjacentDuplicatesExample();
+        // removeAdjacentDuplicatesExample();
+        evaluatePostfixExample();
+    }
+
+    public static void evaluatePostfixExample() {
+        String[] tokens = {"2", "1", "+", "3", "*"};
+        System.out.println("Postfix result: " + evaluatePostfix(tokens));
+        // Equivalent to (2 + 1) * 3
+        // Expected output: Postfix result: 9
+    }
+
+    /**
+     * Problem 24: Evaluate an expression written in postfix notation.
+     * In postfix notation, each operator comes after its two operands.
+     * Each token is either an integer (possibly negative) or +, -, *, /.
+     * Return the final integer result.
+     * Division uses Java integer division, which truncates toward zero.
+     * Operand order matters: "8", "3", "-" means 8 - 3.
+     * Assume tokens is non-null, non-empty, and forms a valid expression.
+     * All values and intermediate results fit in int; no divisor is zero.
+     * Do not modify tokens.
+     * Use java.util.ArrayDeque<Integer> as a stack and a loop.
+     * You may use Integer.parseInt() to convert a number token.
+     * Aim for O(n) time in the number of tokens and O(n) extra space.
+     * Do not use streams or an expression-evaluation library.
+     * Examples:
+     * ["2", "1", "+", "3", "*"] -> 9
+     * ["4", "13", "5", "/", "+"] -> 6
+     * ["8", "3", "-"] -> 5
+     * ["-7", "2", "/"] -> -3
+     * ["42"] -> 42
+     */
+    public static int evaluatePostfix(String[] tokens) {
+        // TODO: Implement your solution.
+        throw new UnsupportedOperationException("Implement evaluatePostfix");
     }
 
     public static void removeAdjacentDuplicatesExample() {
