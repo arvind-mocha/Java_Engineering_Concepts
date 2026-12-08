@@ -7,7 +7,7 @@ public class StackProblems {
     public static void invokeProblems() {
         // balancedBracketsExample();
         // removeAdjacentDuplicatesExample();
-        evaluatePostfixExample();
+//        evaluatePostfixExample();
     }
 
     public static void evaluatePostfixExample() {
