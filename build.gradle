@@ -10,6 +10,9 @@ repositories {
 }
 
 dependencies {
+    // java.sql is part of Java; PostgreSQL's implementation is needed at runtime.
+    runtimeOnly 'org.postgresql:postgresql:42.7.15'
+
     testImplementation platform('org.junit:junit-bom:6.0.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -17,4 +20,11 @@ dependencies {
 
 test {
     useJUnitPlatform()
+}
+
+tasks.register('runJdbc', JavaExec) {
+    group = 'application'
+    description = 'Runs the JDBC learning exercises against local PostgreSQL.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'JdbcExcercises'
 }
