@@ -1,13 +1,60 @@
 import java.util.ArrayDeque;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Stack;
 
 public class StackProblems {
     public static void invokeProblems() {
+//         longestSubstringWithoutRepeatingExample();
         // balancedBracketsExample();
         // removeAdjacentDuplicatesExample();
 //        evaluatePostfixExample();
+    }
+
+    public static void longestSubstringWithoutRepeatingExample() {
+        String text = "abcabcbb";
+        System.out.println("Longest substring length: " + longestSubstringWithoutRepeating(text));
+        // "abc" is a longest substring without repeating characters.
+        // Expected output: Longest substring length: 3
+    }
+
+    /**
+     * Problem 25: Return the length of the longest substring without repeating characters.
+     * A substring is a contiguous sequence of characters, not a subsequence.
+     * Return the length, not the substring itself.
+     * Assume text is non-null and contains only ASCII characters.
+     * Uppercase and lowercase letters are distinct; spaces and punctuation count.
+     * An empty string returns 0.
+     * Use a sliding window and loops. You may use a HashMap<Character, Integer>
+     * to track the last index where each character appeared, or an array.
+     * Aim for O(n) time and O(1) extra space for the fixed ASCII character set.
+     * Do not use streams. This problem does not require a stack.
+     * Examples:
+     * "abcabcbb" -> 3 ("abc")
+     * "bbbbb" -> 1 ("b")
+     * "pwwkew" -> 3 ("wke"; "pwke" is not contiguous)
+     * "abba" -> 2 ("ab" or "ba")
+     * "" -> 0
+     */
+    public static int longestSubstringWithoutRepeating(String text) {
+        int[] strArr = new int[128];
+        int sum = 0;
+        int maxSum = 0;
+        int left = 0;
+
+        for(int i=0 ;i<text.length();i++){
+            char currentChar = text.charAt(i);
+            strArr[currentChar] += 1;
+
+            while(strArr[currentChar] > 1){
+                strArr[text.charAt(left)] -= 1;
+                left ++;
+                sum -= 1;
+            }
+            sum += 1;
+            maxSum = Math.max(maxSum, sum);
+        }
+
+        return maxSum;
     }
 
     public static void evaluatePostfixExample() {

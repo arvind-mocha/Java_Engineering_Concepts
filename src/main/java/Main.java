@@ -2,12 +2,13 @@ import java.util.concurrent.ExecutionException;
 
 public class Main {
     public static void main(String[] args) throws InterruptedException, ExecutionException {
-        System.out.println("\n=== JDBC ===");
-        JdbcExcercises.invokeProblems();
+//        System.out.println("\n=== JDBC ===");
+//        JdbcExcercises.invokeProblems();
 
 //        System.out.println("\n=== Data Structures ===");
 //        DataStructures.invokeDS();
-//        StackProblems.invokeProblems();
+        StackProblems.invokeProblems();
+        AdvancedAlgo.main(args);
 //        InterviewPrep.invokeProblems();
 
 //        System.out.println("\n=== Inheritance ===");
